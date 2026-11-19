@@ -54,14 +54,12 @@ public class QuadraticProbing<T> implements HashTable<T> {
                 insert(entry.key, entry.value);
             }
         }
-
     }
 
     @Override
     public void insert(String key, T value) {
         Objects.requireNonNull(key, "Key cannot be null");
         Objects.requireNonNull(value, "Value cannot be null");
-
 
         if ((double) hashArray.size() / hashArray.capacity() >= LOAD_FACTOR_THRESHOLD) {
             resize();
@@ -73,9 +71,7 @@ public class QuadraticProbing<T> implements HashTable<T> {
 
         Entry<T> entry = new Entry<>(key, value);
 
-
-        for (int i = 0; hashArray.get(hashIndex) != null; i++) {
-
+        for (int i = 1; hashArray.get(hashIndex) != null; i++) {
             Entry<T> current = hashArray.get(hashIndex);
 
             if (!current.isDeleted && current.key.equals(key)) {
@@ -88,7 +84,7 @@ public class QuadraticProbing<T> implements HashTable<T> {
 
             hashIndex = (startIndex + i * i) % hashArray.capacity();
 
-            if (hashIndex == startIndex) {
+            if (i >= hashArray.capacity()) {
                 if (firstDeletedIndex != -1) {
                     break;
                 }
@@ -108,7 +104,7 @@ public class QuadraticProbing<T> implements HashTable<T> {
         int hashIndex = hash(key);
         int startIndex = hashIndex;
 
-        for (int i = 0; hashArray.get(hashIndex) != null; i++) {
+        for (int i = 1; hashArray.get(hashIndex) != null; i++) {
             Entry<T> current = hashArray.get(hashIndex);
 
             if (!current.isDeleted && current.key.equals(key)) {
@@ -117,7 +113,7 @@ public class QuadraticProbing<T> implements HashTable<T> {
 
             hashIndex = (startIndex + i * i) % hashArray.capacity();
 
-            if (hashIndex == startIndex) {
+            if (i >= hashArray.capacity()) {
                 break;
             }
         }
@@ -131,8 +127,7 @@ public class QuadraticProbing<T> implements HashTable<T> {
         int hashIndex = hash(key);
         int startIndex = hashIndex;
 
-        for (int i = 0; hashArray.get(hashIndex) != null; i++) {
-
+        for (int i = 1; hashArray.get(hashIndex) != null; i++) {
             Entry<T> current = hashArray.get(hashIndex);
 
             if (current.key.equals(key) && !current.isDeleted) {
@@ -142,7 +137,7 @@ public class QuadraticProbing<T> implements HashTable<T> {
 
             hashIndex = (startIndex + i * i) % hashArray.capacity();
 
-            if (hashIndex == startIndex) {
+            if (i >= hashArray.capacity()) {
                 break;
             }
         }
