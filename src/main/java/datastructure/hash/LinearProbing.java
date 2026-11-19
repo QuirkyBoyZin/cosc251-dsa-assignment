@@ -7,12 +7,14 @@ import java.util.Objects;
 public class LinearProbing<T> implements HashTable<T> {
     private static final double LOAD_FACTOR_THRESHOLD = 0.5;
     private UnorderedArrayOptimized<Entry<T>> hashArray;
+    private int activeSize;
 
     public LinearProbing(int capacity) {
         if (capacity <= 0) {
             throw new IllegalArgumentException("Capacity must be greater than 0");
         }
         hashArray = new UnorderedArrayOptimized<>(capacity);
+        activeSize = 0;
     }
 
     private int hash(String key) {
@@ -71,6 +73,7 @@ public class LinearProbing<T> implements HashTable<T> {
 
         int targetIndex = (firstDeletedIndex != -1) ? firstDeletedIndex : hashIndex;
         hashArray.set(targetIndex, entry);
+        activeSize++;
 
         if ((double) hashArray.size() / hashArray.capacity() >= LOAD_FACTOR_THRESHOLD) {
             resize();
@@ -113,6 +116,7 @@ public class LinearProbing<T> implements HashTable<T> {
 
             if (current.key.equals(key) && !current.isDeleted) {
                 current.markDeleted();
+                activeSize--;
                 break;
             }
 
@@ -127,7 +131,7 @@ public class LinearProbing<T> implements HashTable<T> {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("HashTable [capacity=").append(hashArray.capacity()).append(", size=").append(hashArray.size()).append("]:\n");
+        sb.append("HashTable [capacity=").append(hashArray.capacity()).append(", size=").append(activeSize).append("]:\n");
 
         for (int i = 0; i < hashArray.capacity(); i++) {
             Entry<T> entry = hashArray.get(i);
