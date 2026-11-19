@@ -10,4 +10,8 @@ class Entry<T> {
         this.value = value;
         this.isDeleted = false;
     }
+
+    void markDeleted() {
+        this.isDeleted = true;
+    }
 }
