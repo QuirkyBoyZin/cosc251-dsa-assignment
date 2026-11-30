@@ -8,7 +8,7 @@ public class Benchmark {
     private static void runTest(String id, String name, UndirectedGraph g, int edges, boolean expected) {
         long start = System.nanoTime();
         List<Integer> path = HCPSolver.hamiltonianCyclePath(g);
-        boolean actual = HCPSolver.verifyHamiltonianCycle(path);
+        boolean actual = HCPSolver.verifyHamiltonianCycle(g, path);
         long end = System.nanoTime();
 
         double ms = (end - start) / 1_000_000.0;
@@ -23,7 +23,7 @@ public class Benchmark {
 
     // Helper to build a graph from an explicit edge list
     private static UndirectedGraph buildGraph(int n, int[][] edges) {
-        UndirectedGraph g = new UndirectedGraph(); // If your constructor requires capacity, use new UndirectedGraph(n)
+        UndirectedGraph g = new UndirectedGraph(n);
         for (int i = 0; i < n; i++) {
             g.addVertex(i);
         }
@@ -35,7 +35,7 @@ public class Benchmark {
 
     // Helper: Cycle + 2-hop chords (Hamiltonian, |V| = n, |E| = 2n for n >= 5)
     private static UndirectedGraph buildCyclePlusChords(int n) {
-        UndirectedGraph g = new UndirectedGraph();
+        UndirectedGraph g = new UndirectedGraph(n);
         for (int i = 0; i < n; i++) {
             g.addVertex(i);
         }
@@ -48,7 +48,7 @@ public class Benchmark {
 
     // Helper: Unequal Complete Bipartite K_{a,b} (a != b => passes pre-checks, guaranteed NO HC)
     private static UndirectedGraph buildUnequalBipartite(int a, int b) {
-        UndirectedGraph g = new UndirectedGraph();
+        UndirectedGraph g = new UndirectedGraph(a + b);
         for (int i = 0; i < a + b; i++) {
             g.addVertex(i);
         }
@@ -65,7 +65,7 @@ public class Benchmark {
         UndirectedGraph g = buildCyclePlusChords(8);
         for (int i = 0; i < 200; i++) {
             List<Integer> p = HCPSolver.hamiltonianCyclePath(g);
-            HCPSolver.verifyHamiltonianCycle(p);
+            HCPSolver.verifyHamiltonianCycle(g, p);
         }
     }
 

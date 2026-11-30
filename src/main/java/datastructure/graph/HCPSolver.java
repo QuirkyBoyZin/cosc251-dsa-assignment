@@ -4,6 +4,7 @@ import java.util.*;
 
 public class HCPSolver {
     public static boolean isConnectedDFS(UndirectedGraph graph) {
+        Objects.requireNonNull(graph, "Graph cannot be null.");
         if (graph.numVertices <= 1) {
             return true;
         }
@@ -14,6 +15,9 @@ public class HCPSolver {
                 start = i;
                 break;
             }
+        }
+        if (start == -1) {
+            return true;
         }
 
         boolean[] visited = new boolean[graph.adjMatrix.length];
@@ -37,8 +41,16 @@ public class HCPSolver {
         return visitedCount == graph.numVertices;
     }
 
-    public static boolean verifyHamiltonianCycle(List<Integer> path) {
+    public static boolean verifyHamiltonianCycle(UndirectedGraph graph, List<Integer> path) {
+        Objects.requireNonNull(graph, "Graph cannot be null.");
+        Objects.requireNonNull(path, "Path cannot be null.");
+
         if (path.isEmpty()) {
+            return false;
+        }
+
+        int n = graph.getNumVertices();
+        if (n < 3 || path.size() != n + 1) {
             return false;
         }
 
@@ -46,19 +58,28 @@ public class HCPSolver {
             return false;
         }
 
-        if (path.size() < 4) {
-            return false;
+        Set<Integer> uniqueVertices = new HashSet<>();
+        for (int i = 0; i < n; i++) {
+            int u = path.get(i);
+            int v = path.get(i + 1);
+            if (!graph.hasEdge(u, v)) {
+                return false;
+            }
+            if (!uniqueVertices.add(u)) {
+                return false;
+            }
         }
 
-
-        Set<Integer> uniqueVertices = new HashSet<>(path);
-        return uniqueVertices.size() == path.size() - 1;
+        return uniqueVertices.size() == n;
     }
 
     public static List<Integer> hamiltonianCyclePath(UndirectedGraph graph) {
-        List<Integer> path = new ArrayList<>();
+        Objects.requireNonNull(graph, "Graph cannot be null.");
 
-        if (graph.getNumVertices() < 3) return path;
+        List<Integer> path = new ArrayList<>();
+        if (graph.getNumVertices() < 3) {
+            return path;
+        }
 
         for (int vertex : graph.getVertices()) {
             if (graph.getDegree(vertex) < 2) {
@@ -77,9 +98,11 @@ public class HCPSolver {
                 break;
             }
         }
+        if (start == -1) {
+            return path;
+        }
 
         boolean[] visited = new boolean[graph.adjMatrix.length];
-
         visited[start] = true;
         path.add(start);
 
@@ -132,12 +155,12 @@ public class HCPSolver {
 
     private static boolean hasValidDegreeLeft(UndirectedGraph graph, int current, int start, boolean[] visited) {
         for (int i = 0; i < graph.adjMatrix.length; i++) {
-            // active and unvisited vertex
+            // Active and unvisited vertex
             if (graph.adjMatrix[i][i] == 0 && !visited[i]) {
                 int degreeNum = 0;
 
                 for (int v = 0; v < graph.adjMatrix.length; v++) {
-                    // The edge actually exists then the valid Pool = unvisited U {current, start}
+                    // Valid neighbor pool = Unvisited U {current, start}
                     if (graph.adjMatrix[i][v] == 1 && (!visited[v] || v == current || v == start)) {
                         degreeNum++;
                     }
@@ -161,6 +184,9 @@ public class HCPSolver {
                 seed = i;
                 break;
             }
+        }
+        if (seed == -1) {
+            return true;
         }
 
         boolean[] seen = new boolean[graph.adjMatrix.length];
