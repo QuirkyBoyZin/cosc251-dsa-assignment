@@ -38,6 +38,6 @@ public class Main {
         // Check for Hamiltonian Cycle
         List<Integer> hamiltonianCyclePath = HCPSolver.hamiltonianCyclePath(graph);
         System.out.println("Hamiltonian Cycle Path: " + hamiltonianCyclePath);
-        System.out.println("Does the graph have a Hamiltonian Cycle? " + HCPSolver.hasHamiltonianCycle(hamiltonianCyclePath));
+        System.out.println("Does the graph have a Hamiltonian Cycle? " + HCPSolver.verifyHamiltonianCycle(hamiltonianCyclePath));
     }
 }

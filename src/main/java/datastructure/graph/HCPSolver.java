@@ -37,7 +37,7 @@ public class HCPSolver {
         return visitedCount == graph.numVertices;
     }
 
-    public static boolean hasHamiltonianCycle(List<Integer> path) {
+    public static boolean verifyHamiltonianCycle(List<Integer> path) {
         if (path.isEmpty()) {
             return false;
         }
