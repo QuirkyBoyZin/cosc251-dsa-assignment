@@ -1,5 +1,7 @@
 package datastructure.graph;
 
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
         UndirectedGraph graph = new UndirectedGraph();
@@ -33,7 +35,9 @@ public class Main {
         // Check if the graph is connected
         System.out.println("Is the graph connected? " + HCPSolver.isConnectedDFS(graph));
 
-        // Check for Hamiltonian cycle
-        System.out.println("Does the graph have a Hamiltonian cycle? " + HCPSolver.hasHamiltonianCycle(graph));
+        // Check for Hamiltonian Cycle
+        List<Integer> hamiltonianCyclePath = HCPSolver.hamiltonianCyclePath(graph);
+        System.out.println("Hamiltonian Cycle Path: " + hamiltonianCyclePath);
+        System.out.println("Does the graph have a Hamiltonian Cycle? " + HCPSolver.hasHamiltonianCycle(hamiltonianCyclePath));
     }
 }

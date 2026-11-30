@@ -37,17 +37,37 @@ public class HCPSolver {
         return visitedCount == graph.numVertices;
     }
 
-    public static boolean hasHamiltonianCycle(UndirectedGraph graph) {
-        if (graph.getNumVertices() < 3) return false;
+    public static boolean hasHamiltonianCycle(List<Integer> path) {
+        if (path.isEmpty()) {
+            return false;
+        }
+
+        if (!path.getFirst().equals(path.getLast())) {
+            return false;
+        }
+
+        if (path.size() < 4) {
+            return false;
+        }
+
+
+        Set<Integer> uniqueVertices = new HashSet<>(path);
+        return uniqueVertices.size() == path.size() - 1;
+    }
+
+    public static List<Integer> hamiltonianCyclePath(UndirectedGraph graph) {
+        List<Integer> path = new ArrayList<>();
+
+        if (graph.getNumVertices() < 3) return path;
 
         for (int vertex : graph.getVertices()) {
             if (graph.getDegree(vertex) < 2) {
-                return false;
+                return path;
             }
         }
 
         if (!isConnectedDFS(graph)) {
-            return false;
+            return path;
         }
 
         int start = -1;
@@ -58,19 +78,17 @@ public class HCPSolver {
             }
         }
 
-        List<Integer> path = new ArrayList<>();
         boolean[] visited = new boolean[graph.adjMatrix.length];
 
         visited[start] = true;
         path.add(start);
 
         if (solveHCP(graph, start, start, visited, 1, path)) {
-            System.out.println("Hamiltonian Cycle found: " + path);
-            return true;
+            return path;
         }
 
-        System.out.println("No Hamiltonian Cycle found.");
-        return false;
+        path.clear();
+        return path;
     }
 
     private static boolean solveHCP(UndirectedGraph graph, int current, int start, boolean[] visited, int numOfVisited, List<Integer> path) {
