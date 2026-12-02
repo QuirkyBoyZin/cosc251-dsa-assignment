@@ -36,7 +36,7 @@ public class QuadraticProbing<T> implements HashTable<T> {
         if (num <= 3) return true;
         if (num % 2 == 0 || num % 3 == 0) return false;
 
-        for (int i = 5; i * i <= num; i += 6) {
+        for (int i = 5; i <= num / i; i += 6) {
             if (num % i == 0 || num % (i + 2) == 0) {
                 return false;
             }
@@ -63,6 +63,9 @@ public class QuadraticProbing<T> implements HashTable<T> {
     public void insert(String key, T value) {
         Objects.requireNonNull(key, "Key cannot be null");
         Objects.requireNonNull(value, "Value cannot be null");
+        if ((double) hashArray.size() / hashArray.capacity() >= LOAD_FACTOR_THRESHOLD) {
+            resize();
+        }
 
         int hashIndex = hash(key);
         int startIndex = hashIndex;
@@ -91,14 +94,10 @@ public class QuadraticProbing<T> implements HashTable<T> {
             }
         }
 
-
         int targetIndex = (firstDeletedIndex != -1) ? firstDeletedIndex : hashIndex;
         hashArray.set(targetIndex, entry);
         activeSize++;
 
-        if ((double) hashArray.size() / hashArray.capacity() >= LOAD_FACTOR_THRESHOLD) {
-            resize();
-        }
     }
 
     @Override
