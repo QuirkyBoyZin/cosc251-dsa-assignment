@@ -6,6 +6,22 @@ import java.math.BigInteger;
 import java.util.Objects;
 
 public class QuadraticProbing<T> implements HashTable<T> {
+    private static class Entry<T> {
+        final String key;
+        final T value;
+        boolean isDeleted;
+
+        Entry(String key, T value) {
+            this.key = key;
+            this.value = value;
+            this.isDeleted = false;
+        }
+
+        void markDeleted() {
+            this.isDeleted = true;
+        }
+    }
+
     private static final double LOAD_FACTOR_THRESHOLD = 0.5;
     private UnorderedArrayOptimized<Entry<T>> hashArray;
     private int activeSize;
