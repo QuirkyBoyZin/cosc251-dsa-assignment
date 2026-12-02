@@ -25,6 +25,7 @@ public class LinearProbing<T> implements HashTable<T> {
         UnorderedArrayOptimized<Entry<T>> oldHashArray = hashArray;
 
         hashArray = new UnorderedArrayOptimized<>(oldHashArray.capacity() * 2);
+        activeSize = 0; // reset before inserting again
 
         for (int i = 0; i < oldHashArray.capacity(); i++) {
             Entry<T> entry = oldHashArray.get(i);
@@ -33,7 +34,6 @@ public class LinearProbing<T> implements HashTable<T> {
                 insert(entry.key, entry.value);
             }
         }
-
     }
 
     @Override
@@ -41,6 +41,9 @@ public class LinearProbing<T> implements HashTable<T> {
         Objects.requireNonNull(key, "Key cannot be null");
         Objects.requireNonNull(value, "Value cannot be null");
 
+        if ((double) hashArray.size() / hashArray.capacity() >= LOAD_FACTOR_THRESHOLD) {
+            resize();
+        }
 
         int hashIndex = hash(key);
         int startIndex = hashIndex;
@@ -49,7 +52,6 @@ public class LinearProbing<T> implements HashTable<T> {
         Entry<T> entry = new Entry<>(key, value);
 
         while (hashArray.get(hashIndex) != null) {
-
             Entry<T> current = hashArray.get(hashIndex);
 
             if (!current.isDeleted && current.key.equals(key)) {
@@ -70,14 +72,9 @@ public class LinearProbing<T> implements HashTable<T> {
             }
         }
 
-
         int targetIndex = (firstDeletedIndex != -1) ? firstDeletedIndex : hashIndex;
         hashArray.set(targetIndex, entry);
         activeSize++;
-
-        if ((double) hashArray.size() / hashArray.capacity() >= LOAD_FACTOR_THRESHOLD) {
-            resize();
-        }
     }
 
     @Override
@@ -111,7 +108,6 @@ public class LinearProbing<T> implements HashTable<T> {
         int startIndex = hashIndex;
 
         while (hashArray.get(hashIndex) != null) {
-
             Entry<T> current = hashArray.get(hashIndex);
 
             if (current.key.equals(key) && !current.isDeleted) {
@@ -164,9 +160,6 @@ public class LinearProbing<T> implements HashTable<T> {
         linearProbing.insert("nine", 9);
         linearProbing.insert("ten", 10);
 
-
         System.out.println(linearProbing);
-
-
     }
 }
