@@ -17,10 +17,6 @@ public class LinearProbing<T> implements HashTable<T> {
         activeSize = 0;
     }
 
-    private int hash(String key) {
-        return Math.floorMod(key.hashCode(), hashArray.capacity());
-    }
-
     private void resize() {
         UnorderedArrayOptimized<Entry<T>> oldHashArray = hashArray;
 
@@ -45,7 +41,7 @@ public class LinearProbing<T> implements HashTable<T> {
             resize();
         }
 
-        int hashIndex = hash(key);
+        int hashIndex = this.hash(key, hashArray.capacity());
         int startIndex = hashIndex;
         int firstDeletedIndex = -1;
 
@@ -81,7 +77,7 @@ public class LinearProbing<T> implements HashTable<T> {
     public T search(String key) {
         Objects.requireNonNull(key, "Key cannot be null");
 
-        int hashIndex = hash(key);
+        int hashIndex = this.hash(key, hashArray.capacity());
         int startIndex = hashIndex;
 
         while (hashArray.get(hashIndex) != null) {
@@ -104,7 +100,7 @@ public class LinearProbing<T> implements HashTable<T> {
     public void delete(String key) {
         Objects.requireNonNull(key, "Key cannot be null");
 
-        int hashIndex = hash(key);
+        int hashIndex = this.hash(key, hashArray.capacity());
         int startIndex = hashIndex;
 
         while (hashArray.get(hashIndex) != null) {
