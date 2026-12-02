@@ -2,6 +2,7 @@ package datastructure.hash;
 
 import datastructure.arrays.UnorderedArrayOptimized;
 
+import java.math.BigInteger;
 import java.util.Objects;
 
 public class QuadraticProbing<T> implements HashTable<T> {
@@ -13,37 +14,14 @@ public class QuadraticProbing<T> implements HashTable<T> {
         if (capacity <= 0) {
             throw new IllegalArgumentException("Capacity must be greater than 0");
         }
-        hashArray = new UnorderedArrayOptimized<>(isPrime(capacity) ? capacity : nextPrime(capacity));
+        hashArray = new UnorderedArrayOptimized<>(BigInteger.valueOf(capacity).isProbablePrime(100) ? capacity : BigInteger.valueOf(capacity).nextProbablePrime().intValueExact());
         activeSize = 0;
-    }
-
-    private static int nextPrime(int n) {
-        if (n < 2) return 2;
-
-        int candidate = n + 1;
-        while (!isPrime(candidate)) {
-            candidate++;
-        }
-        return candidate;
-    }
-
-    private static boolean isPrime(int num) {
-        if (num <= 1) return false;
-        if (num <= 3) return true;
-        if (num % 2 == 0 || num % 3 == 0) return false;
-
-        for (int i = 5; i <= num / i; i += 6) {
-            if (num % i == 0 || num % (i + 2) == 0) {
-                return false;
-            }
-        }
-        return true;
     }
 
     private void resize() {
         UnorderedArrayOptimized<Entry<T>> oldHashArray = hashArray;
 
-        hashArray = new UnorderedArrayOptimized<>(nextPrime(oldHashArray.capacity() * 2));
+        hashArray = new UnorderedArrayOptimized<>(BigInteger.valueOf(oldHashArray.capacity() * 2L).nextProbablePrime().intValueExact() * 2);
 
         activeSize = 0;
         for (int i = 0; i < oldHashArray.capacity(); i++) {
