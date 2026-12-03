@@ -3,6 +3,7 @@ package datastructure.hash;
 import datastructure.arrays.UnorderedArrayOptimized;
 
 import java.util.LinkedList;
+import java.util.Objects;
 
 public class SeparateChaining<T> implements HashTable<T> {
     private record Entry<T>(String key, T value) {
@@ -10,10 +11,20 @@ public class SeparateChaining<T> implements HashTable<T> {
 
     private static final double LOAD_FACTOR_THRESHOLD = 0.75;
     private UnorderedArrayOptimized<LinkedList<Entry<T>>> hashArray;
+    private int activeSize;
+
+    public SeparateChaining(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be greater than 0");
+        }
+        this.hashArray = new UnorderedArrayOptimized<>(capacity);
+        this.activeSize = 0;
+    }
 
     private void resize() {
         UnorderedArrayOptimized<LinkedList<Entry<T>>> oldHashArray = hashArray;
         hashArray = new UnorderedArrayOptimized<>(oldHashArray.capacity() * 2);
+        activeSize = 0;
 
         for (int i = 0; i < oldHashArray.capacity(); i++) {
             LinkedList<Entry<T>> chain = oldHashArray.get(i);
@@ -25,15 +36,16 @@ public class SeparateChaining<T> implements HashTable<T> {
         }
     }
 
-
     @Override
     public void insert(String key, T value) {
-        if ((double) hashArray.size() / hashArray.capacity() >= LOAD_FACTOR_THRESHOLD) {
+        Objects.requireNonNull(key, "Key cannot be null");
+        Objects.requireNonNull(value, "Value cannot be null");
+
+        if ((double) activeSize / hashArray.capacity() >= LOAD_FACTOR_THRESHOLD) {
             resize();
         }
 
         int hashIndex = this.hash(key, hashArray.capacity());
-
         LinkedList<Entry<T>> chain = hashArray.get(hashIndex);
 
         if (chain == null) {
@@ -48,16 +60,21 @@ public class SeparateChaining<T> implements HashTable<T> {
         }
 
         chain.add(new Entry<>(key, value));
+        activeSize++;
     }
 
     @Override
     public T search(String key) {
+        Objects.requireNonNull(key, "Key cannot be null");
+
         int hashIndex = this.hash(key, hashArray.capacity());
         LinkedList<Entry<T>> chain = hashArray.get(hashIndex);
 
-        for (Entry<T> entry : chain) {
-            if (entry.key().equals(key)) {
-                return entry.value();
+        if (chain != null) {
+            for (Entry<T> entry : chain) {
+                if (entry.key().equals(key)) {
+                    return entry.value();
+                }
             }
         }
         return null;
@@ -65,11 +82,16 @@ public class SeparateChaining<T> implements HashTable<T> {
 
     @Override
     public void delete(String key) {
+        Objects.requireNonNull(key, "Key cannot be null");
+
         int hashIndex = this.hash(key, hashArray.capacity());
         LinkedList<Entry<T>> chain = hashArray.get(hashIndex);
 
-        if (chain != null) {
-            chain.removeIf(entry -> entry.key().equals(key));
+        if (chain != null && chain.removeIf(entry -> entry.key().equals(key))) {
+            activeSize--;
+            if (chain.isEmpty()) {
+                hashArray.delete(hashIndex);
+            }
         }
     }
 

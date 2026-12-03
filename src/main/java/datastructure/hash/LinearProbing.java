@@ -157,21 +157,4 @@ public class LinearProbing<T> implements HashTable<T> {
 
         return sb.toString();
     }
-
-    public static void main(String[] args) {
-        LinearProbing<Integer> linearProbing = new LinearProbing<>(10);
-
-        linearProbing.insert("one", 1);
-        linearProbing.insert("two", 2);
-        linearProbing.insert("three", 3);
-        linearProbing.insert("four", 4);
-        linearProbing.insert("five", 5);
-        linearProbing.insert("six", 6);
-        linearProbing.insert("seven", 7);
-        linearProbing.insert("eight", 8);
-        linearProbing.insert("nine", 9);
-        linearProbing.insert("ten", 10);
-
-        System.out.println(linearProbing);
-    }
 }

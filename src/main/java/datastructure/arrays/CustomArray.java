@@ -3,7 +3,7 @@ package datastructure.arrays;
 import java.util.Arrays;
 
 /**
- * <p> This class serves as a blueprint to build the {@link OrderedArray} and {@link UnorderedArray} class </p>
+ * <p> This class serves as a blueprint to build the {@link OrderedArray} and {@link UnorderedArrayOptimized} class </p>
  * <p> Implementations of this class, will have different use cases, disadvantages and advantages.</p>
  * <p> Key characteristics for the implementation will be written in the Javadoc's  {@code @implNote }  field.</p>
  */

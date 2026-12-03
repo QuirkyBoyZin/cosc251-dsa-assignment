@@ -37,7 +37,7 @@ public class QuadraticProbing<T> implements HashTable<T> {
     private void resize() {
         UnorderedArrayOptimized<Entry<T>> oldHashArray = hashArray;
 
-        hashArray = new UnorderedArrayOptimized<>(BigInteger.valueOf(oldHashArray.capacity() * 2L).nextProbablePrime().intValueExact() * 2);
+        hashArray = new UnorderedArrayOptimized<>(BigInteger.valueOf(oldHashArray.capacity() * 2L).nextProbablePrime().intValueExact());
 
         activeSize = 0;
         for (int i = 0; i < oldHashArray.capacity(); i++) {
