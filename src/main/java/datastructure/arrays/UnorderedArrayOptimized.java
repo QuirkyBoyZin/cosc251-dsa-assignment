@@ -1,15 +1,3 @@
-/**
-This is optimized version of UnorderedArray used to implement HashTable.
- As stated by the requirement, we need to use an unordered array.
-
-The main difference between this and the previous UnorderedArray are:
- - No resizing. Resizing should be done in the HashTable class.
- - The 'count' variable is renamed to 'size', while 'capacity' is used to denote the total capacity of the array.
- - All methods are designed to work with indices instead of values. This is because the HashTable will handle the mapping of keys to indices, and the array will only store values at those indices.
- Hence, unneeded methods are removed.
- */
-
-
 package datastructure.arrays;
 
 import java.util.Arrays;
@@ -77,7 +65,4 @@ public class UnorderedArrayOptimized<T> {
         return Arrays.toString(arr);
     }
 
-    public static void main(String[] args) {
-
-    }
 }

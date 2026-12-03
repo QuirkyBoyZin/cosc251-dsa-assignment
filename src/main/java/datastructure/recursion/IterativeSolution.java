@@ -1,4 +1,3 @@
-package datastructure.recursion;
 
 import java.util.Arrays;
 import java.util.Objects;
